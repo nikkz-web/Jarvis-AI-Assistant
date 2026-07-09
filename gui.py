@@ -333,7 +333,7 @@ time_label.pack(pady=5)
 
 footer = ctk.CTkLabel(
     app,
-    text="© 2026 Jarvis AI Assistant | Developed by Nikita Chauhan",
+    text="© 2026 AVA AI Assistant | Developed by Nikita Chauhan",
     font=("Segoe UI", 12)
 )
 footer.pack(side="bottom", pady=8)
