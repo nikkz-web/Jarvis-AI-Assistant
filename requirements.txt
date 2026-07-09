@@ -1,0 +1,16 @@
+customtkinter
+Pillow
+SpeechRecognition
+pyttsx3
+pywhatkit
+wikipedia
+pyjokes
+psutil
+pyautogui
+opencv-python
+python-dotenv
+requests
+openai
+screen-brightness-control
+pycaw
+comtypes
