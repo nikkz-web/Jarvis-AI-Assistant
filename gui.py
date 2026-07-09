@@ -85,7 +85,7 @@ chat.pack(
 chat.insert(
     "end",
     "══════════════════════════════════════\n"
-    "🤖  JARVIS AI ASSISTANT v1.0\n"
+    "🤖  AVA AI ASSISTANT v1.0\n"
     "══════════════════════════════════════\n\n"
     "Welcome Nikita!\n"
     "✅ System Online\n"
