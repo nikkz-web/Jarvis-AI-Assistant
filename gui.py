@@ -16,7 +16,7 @@ ctk.set_default_color_theme("blue")
 # ---------------- Window ----------------
 
 app = ctk.CTk()
-app.title("🤖 JARVIS AI Assistant v1.0")
+app.title("🤖 AVA AI Assistant v1.0")
 app.geometry("950x650")
 app.resizable(True, True)
 
@@ -44,7 +44,7 @@ logo_label.pack(pady=(15, 5))
 
 title = ctk.CTkLabel(
     app,
-    text="JARVIS AI ASSISTANT",
+    text="AVA AI ASSISTANT",
     font=("Segoe UI", 30, "bold")
 )
 
