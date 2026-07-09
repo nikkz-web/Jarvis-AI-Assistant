@@ -3,7 +3,7 @@ from speech import speak
 from commands import execute
 from listen import listen
 
-speak("Hello Nikita. Jarvis is online.")
+speak("Hello Nikita. Axon is online.")
 
 while True:
 

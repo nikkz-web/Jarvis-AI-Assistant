@@ -14,8 +14,9 @@ def wait_for_wake_word():
 
                 print(text)
 
-                if "hey jarvis" in text or "jarvis" in text:
+                if "axon" in text:
+                    print("Wake word detected!")
                     return True
 
-            except:
+            except Exception:
                 pass

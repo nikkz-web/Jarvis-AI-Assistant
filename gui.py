@@ -7,6 +7,8 @@ from history import save_history
 import psutil
 import time
 import threading
+import pystray
+
 
 # ---------------- Theme ----------------
 
@@ -24,6 +26,35 @@ try:
     app.iconbitmap("assets/jarvis.ico")
 except:
     pass
+
+
+# ---------------- System Tray ----------------
+
+def show_window(icon, item):
+    icon.stop()
+    app.after(0, app.deiconify)
+
+def quit_app(icon, item):
+    icon.stop()
+    app.after(0, app.destroy)
+
+def hide_window():
+    app.withdraw()
+
+    image = Image.open("assets/Jarvis logo.png")
+
+    menu = pystray.Menu(
+        pystray.MenuItem("Open AVA", show_window),
+        pystray.MenuItem("Exit", quit_app)
+    )
+
+    icon = pystray.Icon("AVA", image, "AVA AI Assistant", menu)
+    icon.run()
+
+def on_closing():
+    threading.Thread(target=hide_window, daemon=True).start()
+
+app.protocol("WM_DELETE_WINDOW", on_closing)
 
 # ---------------- Logo ----------------
 
@@ -153,7 +184,7 @@ def show_typing():
     if typing_label is None:
         typing_label = ctk.CTkLabel(
             app,
-            text="🤖 Jarvis is typing...",
+            text="🤖 Axon is typing...",
             font=("Segoe UI", 15),
             text_color="#00BFFF"
         )
@@ -163,7 +194,7 @@ def show_typing():
 
     for _ in range(6):
         dots += "."
-        typing_label.configure(text=f"🤖 Jarvis is typing{dots}")
+        typing_label.configure(text=f"🤖  is typing{dots}")
         app.update()
         time.sleep(0.3)
 
@@ -174,7 +205,7 @@ def clear_chat():
     chat.insert(
         "end",
         "══════════════════════════════════════\n"
-        "🤖  JARVIS AI ASSISTANT v1.0\n"
+        "🤖  Axon AI ASSISTANT v1.0\n"
         "══════════════════════════════════════\n\n"
         "Welcome Nikita!\n"
         "✅ System Online\n"
@@ -347,6 +378,31 @@ def update_time():
     app.after(1000, update_time)
 
 
+from wake_word import wait_for_wake_word
+from speech import speak
+
+def background_listener():
+    while True:
+        wait_for_wake_word()
+
+        app.after(0, app.deiconify)
+        app.after(0, app.lift)
+
+        # Mic ko thoda time do release hone ka
+        time.sleep(0.5)
+
+        speak("Yes Nikita, I am listening.")
+
+        # TTS khatam hone ke baad bhi thoda wait
+        time.sleep(0.5)
+
+        command = listen()
+
+        if command:
+            app.after(0, lambda: entry.delete(0, "end"))
+            app.after(0, lambda: entry.insert(0, command))
+            app.after(0, send)
+
 # ---------------- Live System Monitor ----------------
 
 def update_system():
@@ -385,5 +441,10 @@ def fade():
         app.after(20, fade)
 
 fade()
+listener_thread = threading.Thread(
+    target=background_listener,
+    daemon=True
+)
+listener_thread.start()
 entry.focus()
 app.mainloop()
